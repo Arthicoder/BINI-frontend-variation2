@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BINI - Hero Site</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  
+  <!-- AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+  <!-- ✅ Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="logo">
+        <span class="logo-text">BINI</span>
+        <img src="111.png" alt="Logo" class="logo-img" />
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="resource.html">Resources</a>
+        <a href="#">Pricing</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <div class="nav-buttons">
+        <a href="login-bini.html" class="login-btn">Log in</a>
+        <a href="#" class="get-started-btn">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ✅ Hero Section with Animated Background -->
+  <section class="hero">
+    <div id="particles-js"></div>
+    <div class="hero-content">
+      <h1 class="blur-animate">Start building websites<br />people remember.</h1>
+      <p class="blur-animate">
+        The BINI toolbox helps you create unforgettable, high-quality digital experiences.
+      </p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-light">Become a Member</a>
+        <a href="#" class="btn-dark" id="aboutBtn">About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="aboutSection">
+    <div class="overlay-content">
+      <button class="close-btn" id="closeBtn">×</button>
+      <h2>We Are Creators</h2>
+      <p>
+        Our award-winning digital team builds powerful experiences through design and code.
+        We believe in creating work that lives beyond trends — experiences that move, inspire and stay.
+      </p>
+
+      <div class="card-stack">
+        <div class="card">Award 1</div>
+        <div class="card">Award 2</div>
+        <div class="card">Award 3</div>
+        <div class="card">Award 4</div>
+        <div class="card">Award 5</div>
+        <div class="card">Award 6</div>
+        <div class="card">Award 7</div>
+        <div class="card">Award 8</div>
+        <div class="card">Award 9</div>
+        <div class="card">Award 10</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resource Section -->
+  <section class="resource">
+    <p class="tag">Update Log</p>
+    <h1>
+      Here's a peek inside our <br />
+      Vault of resources
+    </h1>
+  </section>
+
+  <section class="resource-container">
+    <!-- Template Card -->
+    <div class="resource-card">
+      <div class="resource-info">
+        <p class="tag">NEW RESOURCE · 1 DAY AGO</p>
+        <p class="title">Logo Wall Cycle</p>
+        <p class="category">Sections & Layouts</p>
+      </div>
+      <div class="resource-preview">
+        <img src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif" alt="Preview" />
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-info">
+        <p class="tag">3 DAYS AGO</p>
+        <p class="title">Masonry Grid</p>
+        <p class="category">Gallery</p>
+      </div>
+      <div class="resource-preview">
+        <img src="https://media.giphy.com/media/1xVctv7nR2BMAeUSxP/giphy.gif" alt="Preview" />
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-info">
+        <p class="tag">5 DAYS AGO</p>
+        <p class="title">Creative Hover Cards</p>
+        <p class="category">UI Effects</p>
+      </div>
+      <div class="resource-preview">
+        <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif" alt="Preview" />
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-info">
+        <p class="tag">7 DAYS AGO</p>
+        <p class="title">Hero Animation Packs</p>
+        <p class="category">Intro Effects</p>
+      </div>
+      <div class="resource-preview">
+        <img src="https://media.giphy.com/media/fAnEC88LccN7a/giphy.gif" alt="Preview" />
+      </div>
+    </div>
+
+    <div class="btn-container">
+      <a href="resource.html" class="explore-btn">Explore all resources</a>
+    </div>
+  </section>
+
+  <!-- Developer Section -->
+  <section class="dev">
+    <h1>
+      We built Osmo to help <br />
+      creative developers work <br />
+      smarter, faster, and better.
+    </h1>
+
+    <div class="avatar-row" id="avatarRow"></div>
+    <div class="testimonial-wrapper" id="testimonialWrapper"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Sitemap</h4>
+        <ul>
+          <li><a href="new.css">Home</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="resource.html">Resources</a></li>
+          <li><a href="login-bini.html">Log In</a></li>
+          <li><a href="signup-bini.html">Sign Up</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li>Licensing</li>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Cookie Policy</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="faq.html">Faq</a></li>
+          <li>Support</li>
+        </ul>
+      </div>
+      <div class="footer-col newsletter">
+        <h4>Newsletter</h4>
+        <p>You read this far, might as well sign up.</p>
+        <input type="text" placeholder="First name" />
+        <input type="email" placeholder="john.doe@osmo.supply" /><br />
+        <button>Sign up</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      ©2025 BINI Groups..
+    </div>
+  </footer>
+
+  <!-- ✅ Particle.js Animation Script -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        color: { value: "#00BFFF" },
+        shape: { type: "circle" },
+        opacity: { value: 0.4 },
+        size: { value: 3 },
+        move: {
+          enable: true,
+          speed: 1,
+          random: true
+        }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: true, mode: "grab" },
+          onclick: { enable: true, mode: "push" }
+        },
+        modes: {
+          grab: { distance: 150, line_linked: { opacity: 0.5 } },
+          push: { particles_nb: 4 }
+        }
+      },
+      retina_detect: true
+    });
+
+    // About Us
+    const aboutBtn = document.getElementById("aboutBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const aboutSection = document.getElementById("aboutSection");
+
+    aboutBtn.onclick = () => aboutSection.classList.add("active");
+    closeBtn.onclick = () => aboutSection.classList.remove("active");
+
+    // Resource animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".resource-card").forEach(card => {
+      observer.observe(card);
+    });
+
+    // Developer section
+    const users = [
+      { name: "Arjun S", role: "Full Stack Developer", text: "Built a MERN stack web app with JWT authentication, real-time chat, and RESTful APIs.", avatar: "img/user1.jpg" },
+      { name: "Divya R", role: "Frontend Engineer", text: "Specialized in responsive UI with ReactJS and Tailwind CSS, delivering clean user experiences.", avatar: "img/user2.jpg" },
+      { name: "Sahil M", role: "Mobile App Developer", text: "Created a cross-platform fitness app using Flutter and Firebase for seamless data sync.", avatar: "img/user3.jpg" },
+      { name: "Priya K", role: "Backend Developer", text: "Developed scalable APIs in Node.js and Express with MongoDB integration and Docker support.", avatar: "img/user4.jpg" },
+      { name: "Kavya N", role: "UI/UX Designer", text: "Designed intuitive developer dashboards and prototyped interfaces using Figma and Adobe XD.", avatar: "img/user5.jpg" },
+      { name: "Vishal P", role: "DevOps Engineer", text: "Automated CI/CD pipelines with GitHub Actions, Docker, and deployed on AWS EC2 instances.", avatar: "img/user6.jpg" },
+      { name: "Aarthi R", role: "Full Stack Developer", text: "Led frontend and backend dev of a smart waste tracker using ReactJS, Node, MongoDB, and Map APIs.", avatar: "img/user7.jpg" },
+      { name: "Rahul V", role: "AI Bot Developer", text: "Built a museum chatbot using NLP techniques to handle live ticket bookings and slot queries.", avatar: "img/user88.jpg" },
+      { name: "Sneha J", role: "Software Engineer Intern", text: "Worked on ERP modules integrating inventory, sales, and user authentication using Django REST.", avatar: "img/user9.jpg" }
+    ];
+
+    let currentIndex = 0;
+
+    function render() {
+      const avatarRow = document.getElementById("avatarRow");
+      const wrapper = document.getElementById("testimonialWrapper");
+      avatarRow.innerHTML = "";
+      wrapper.innerHTML = "";
+
+      users.forEach((user, i) => {
+        const avatarDiv = document.createElement("div");
+        avatarDiv.className = "avatar" + (i === currentIndex ? " active" : "");
+        avatarDiv.innerHTML = `
+          <img src="${user.avatar}" alt="${user.name}">
+          <span>${i === currentIndex ? user.name : ""}</span>
+        `;
+        avatarDiv.addEventListener("click", () => {
+          currentIndex = i;
+          render();
+        });
+        avatarRow.appendChild(avatarDiv);
+      });
+
+      const indexes = [-2, -1, 0, 1, 2].map(
+        offset => (currentIndex + offset + users.length) % users.length
+      );
+
+      indexes.forEach((i, idx) => {
+        const user = users[i];
+        const card = document.createElement("div");
+        card.className = "testimonial" + (idx === 2 ? " center" : "");
+        card.innerHTML = `
+          <p>"${user.text}"</p>
+          <div class="testimonial-user">
+            <img src="${user.avatar}" alt="${user.name}">
+            <div>
+              <div class="testimonial-user-name">${user.name}</div>
+              <div class="testimonial-user-role">${user.role}</div>
+            </div>
+          </div>
+        `;
+        if (idx !== 2) {
+          card.addEventListener("click", () => {
+            currentIndex = i;
+            render();
+          });
+        }
+        wrapper.appendChild(card);
+      });
+    }
+
+    render();
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % users.length;
+      render();
+    }, 5000);
+
+    // Blur animation
+    const observerr = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('blur-in-view');
+          observerr.unobserve(entry.target);
+        }
+      });
+    });
+
+    document.querySelectorAll('.blur-animate').forEach(el => {
+      observerr.observe(el);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bini Resources Vault</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #000;
+        color: white;
+        padding: 2rem;
+        overflow-x: hidden;
+      }
+      /* General Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background-color: #000;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* ✅ Fixed Navbar */
+      .navbar {
+        position: fixed; /* use fixed so nav stays on screen */
+        top: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        padding: 20px 40px;
+        display: flex;
+        justify-content: center;
+        z-index: 999;
+        /* REMOVE this 👇 */
+        /* margin-top: 2%; */
+      }
+
+      /* Navbar Container */
+      .navbar-container {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* ✅ Logo Left-Aligned */
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-img {
+        width: 35px;
+        height: auto;
+      }
+      .logo-text {
+        font-size: 34px;
+        color: #00bfff;
+        font-weight: bold;
+      }
+
+      /* ✅ Navigation Links with animation */
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        position: relative;
+        text-decoration: none;
+        color: #ccc;
+        font-size: 17px;
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #00bfff;
+        transform: translateY(-5px);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 100%;
+        height: 2px;
+        background-color: #00bfff;
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+
+      /* ✅ Nav Buttons */
+      .nav-buttons a {
+        text-decoration: none;
+        font-size: 16px;
+        transition: opacity 0.3s ease;
+        border-radius: 6px;
+        padding: 8px 16px;
+        margin-left: 15px;
+      }
+
+      /* Login Button */
+      .login-btn {
+        color: #00bfff;
+        border: 1px solid #00bfff;
+        background: transparent;
+      }
+
+      /* Get Started Button */
+      .get-started-btn {
+        background-color: #00bfff;
+        color: black;
+      }
+
+      /* Hover on buttons */
+      .login-btn:hover,
+      .get-started-btn:hover {
+        opacity: 0.8;
+      }
+      .hero {
+        text-align: center;
+        padding-top: 5rem;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #00aaff;
+      }
+      .hero p {
+        margin-top: 1rem;
+        color: #aaa;
+      }
+      .resource-container {
+        margin-top: 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 80px;
+      }
+      .resource-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #111;
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        transition: all 0.3s ease;
+        border: 1px solid #222;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.6s ease;
+      }
+      .resource-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .resource-card:hover {
+        background: #1a1a1a;
+      }
+      .resource-info {
+        display: flex;
+        flex-direction: column;
+        margin-left: 50px;
+      }
+      .tag {
+        font-size: 0.7rem;
+        color: #888;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .title {
+        font-size: 1.2rem;
+        margin: 0.3rem 0;
+        font-weight: bold;
+      }
+      .category {
+        font-size: 0.85rem;
+        color: #bbb;
+      }
+      .resource-preview {
+        width: 70px;
+        height: 70px;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      .resource-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        transition: filter 0.3s ease;
+        filter: grayscale(100%);
+      }
+      .resource-card:hover img {
+        filter: grayscale(0%);
+      }
+      /*footer*/
+      footer {
+        padding: 4rem 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+      }
+      .footer-col a {
+        text-decoration: none; /* Removes underline */
+        color: rgba(255, 255, 255, 0.6); /* Matches the li color */
+        transition: color 0.3s ease;
+      }
+
+      .footer-col a:hover {
+        color: #ffffff; /* Optional: lighten on hover */
+      }
+
+      .footer-col h4 {
+        margin-bottom: 1rem;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col li {
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 0.5rem;
+      }
+      .newsletter input {
+        background-color: #000;
+        color: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.5rem;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .newsletter button {
+        padding: 0.5rem 1rem;
+        background: #fff;
+        color: #000;
+        font-weight: bold;
+        border: none;
+        border-radius: 3px;
+        background-color: #00aaff;
+        color: #000;
+      }
+      .footer-bottom {
+        text-align: center;
+        margin-top: 3rem;
+        color: rgba(255, 255, 255, 0.2);
+      }
+
+      @media (max-width: 768px) {
+        .resource-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .resource-preview {
+          margin-top: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ✅ Navigation Bar -->
+    <header class="navbar">
+      <div class="navbar-container">
+        <div class="logo">
+          <span class="logo-text">BINI</span>
+          <img src="111.png" alt="Logo" class="logo-img" />
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="resource.html">Resources</a>
+          <a href="#">Pricing</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+        <div class="nav-buttons">
+          <a href="login-bini.html" class="login-btn">Log in</a>
+          <a href="#" class="get-started-btn">Get Started</a>
+        </div>
+      </div>
+    </header>
+    <section class="hero">
+      <p class="tag">Update Log</p>
+      <h1>
+        Here's a peek inside our <br />
+        Vault of resources
+      </h1>
+      <p>10 creative items waiting inside.</p>
+    </section>
+
+    <section class="resource-container">
+      <!-- Template Card -->
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">NEW RESOURCE · 1 DAY AGO</p>
+          <p class="title">Logo Wall Cycle</p>
+          <p class="category">Sections & Layouts</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">3 DAYS AGO</p>
+          <p class="title">Masonry Grid</p>
+          <p class="category">Gallery</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/1xVctv7nR2BMAeUSxP/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">5 DAYS AGO</p>
+          <p class="title">Creative Hover Cards</p>
+          <p class="category">UI Effects</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">7 DAYS AGO</p>
+          <p class="title">Hero Animation Packs</p>
+          <p class="category">Intro Effects</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/fAnEC88LccN7a/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">9 DAYS AGO</p>
+          <p class="title">Split Text Reveal</p>
+          <p class="category">Typography</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/3o85xI0v6LdYjl2lQA/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">11 DAYS AGO</p>
+          <p class="title">Loader Animation</p>
+          <p class="category">Loaders</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/3o7TKMT1VVNkHV2PaE/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">13 DAYS AGO</p>
+          <p class="title">Glassmorphism UI</p>
+          <p class="category">Modern Design</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/l0ExncehJzexFpRHq/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">15 DAYS AGO</p>
+          <p class="title">Sticky Scroll</p>
+          <p class="category">Scroll Effects</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/xUPGcEliCc7bETyfO8/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">17 DAYS AGO</p>
+          <p class="title">Animated Tabs</p>
+          <p class="category">Tab Switcher</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/l0MYOUI5XfRkHUkfO/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-info">
+          <p class="tag">19 DAYS AGO</p>
+          <p class="title">Blob Hover Button</p>
+          <p class="category">Buttons</p>
+        </div>
+        <div class="resource-preview">
+          <img
+            src="https://media.giphy.com/media/TilmLMmWrRYYHjLfub/giphy.gif"
+            alt="Preview"
+          />
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Sitemap</h4>
+          <ul>
+            <li><a href="new.css">Home</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="resource.html">Resources</a></li>
+            <li><a href="login-bini.html">Log In</a></li>
+            <li><a href="signup-bini.html">Sign Up</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li>Licensing</li>
+            <li>Terms & Conditions</li>
+            <li>Privacy Policy</li>
+            <li>Cookie Policy</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="faq.html">Faq</a></li>
+            <li>Support</li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter">
+          <h4>Newsletter</h4>
+          <p>You read this far, might as well sign up.</p>
+          <input type="text" placeholder="First name" />
+          <input type="email" placeholder="john.doe@osmo.supply" /><br />
+          <button>Sign up</button>
+        </div>
+      </div>
+      <div class="footer-bottom">©2025 BINI Groups..</div>
+    </footer>
+
+    <script>
+      // Animation on scroll using IntersectionObserver
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+        }
+      );
+
+      document.querySelectorAll(".resource-card").forEach((card) => {
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="BINI Logo/White BG V2.png" rel="icon" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ </title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #000;
+      color: white;
+      line-height: 1.5;
+    }
+/* ✅ Fixed Navbar */
+.navbar {
+  position: fixed; /* use fixed so nav stays on screen */
+  top: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center;
+  z-index: 999;
+  /* REMOVE this 👇 */
+  /* margin-top: 2%; */
+}
+
+/* Navbar Container */
+.navbar-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ✅ Logo Left-Aligned */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-img {
+  width: 35px;
+  height: auto;
+}
+.logo-text {
+  font-size: 34px;
+  color: #00bfff;
+  font-weight: bold;
+}
+
+/* ✅ Navigation Links with animation */
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: #ccc;
+  font-size: 17px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #00bfff;
+  transform: translateY(-5px);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #00bfff;
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* ✅ Nav Buttons */
+.nav-buttons a {
+  text-decoration: none;
+  font-size: 16px;
+  transition: opacity 0.3s ease;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin-left: 15px;
+}
+
+/* Login Button */
+.login-btn {
+  color: #00bfff;
+  border: 1px solid #00bfff;
+  background: transparent;
+}
+
+/* Get Started Button */
+.get-started-btn {
+  background-color: #00bfff;
+  color: black;
+}
+
+/* Hover on buttons */
+.login-btn:hover,
+.get-started-btn:hover {
+  opacity: 0.8;
+}
+
+    .hero {
+      background: url('img/bg3.jpg') no-repeat center center/cover;
+      margin-top: 100px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+    .faq-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    .faq-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      flex: 1;
+      min-width: 180px;
+    }
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 1rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .tab-btn.active {
+      background: rgba(255,255,255,0.1);
+    }
+    .faq-list {
+      flex: 3;
+      min-width: 280px;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 1.25rem 0;
+      transition: all 0.3s ease;
+    }
+    .faq-item:hover .faq-question {
+      transform: translateX(10px);
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: rgba(255,255,255,0.8);
+      margin-top: 0.75rem;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+    }
+    .faq-item.open .icon {
+      transform: rotate(45deg);
+    }
+    .icon {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.5);
+      transition: transform 0.3s ease;
+    }
+    .cta {
+      text-align: center;
+      padding: 6rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .avatars {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .avatars img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      object-fit: cover;
+      margin-left: -8px;
+      border: 2px solid #000;
+    }
+    .cta button {
+      margin-top: 1rem;
+      padding: 0.75rem 2rem;
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    footer {
+      padding: 4rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .footer-col h4 {
+      margin-bottom: 1rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 0.5rem;
+    }
+    .newsletter input {
+      background-color: #000;
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.5rem;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .newsletter button {
+      padding: 0.5rem 1rem;
+      background: #00bfff;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 3px;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 3rem;
+      color:rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+    <!-- ✅ Navigation Bar -->
+    <header class="navbar">
+      <div class="navbar-container">
+        <div class="logo">
+          <span class="logo-text">BINI</span>
+          <img src="111.png" alt="Logo" class="logo-img" />
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="resource.html">Resources</a>
+          <a href="#">Pricing</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+        <div class="nav-buttons">
+          <a href="login-bini.html" class="login-btn">Log in</a>
+          <a href="#" class="get-started-btn">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+  <section class="hero">
+    <div class="faq-container">
+      <div>
+        <h1>Questions we think you <br> might like answers to</h1>
+        <div class="faq-tabs">
+          <div class="tab-btn active" data-tab="general">General</div>
+          <div class="tab-btn" data-tab="support">Support</div>
+          <div class="tab-btn" data-tab="account">Account</div>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+      <section class="cta">
+      <h2 class="text-4xl">Let’s make this official, sign up and access the vault</h2>
+      <div class="avatars">
+        <img src="img/user10.jpg" alt="avatar1">
+        <img src="img/user2.jpg" alt="avatar2">
+        <img src="img/user5.jpg" alt="avatar3">
+        <span class="text-sm text-gray-400">1025+ active members</span>
+      </div>
+      <button>Become a member</button>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Sitemap</h4>
+          <ul>
+            <li>Home</li>
+            <li>Pricing</li>
+            <li>Resources</li>
+            <li>Log In</li>
+            <li>Sign Up</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li>Licensing</li>
+            <li>Terms & Conditions</li>
+            <li>Privacy Policy</li>
+            <li>Cookie Policy</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>FAQ</li>
+            <li>Support</li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter">
+          <h4>Newsletter</h4>
+          <p>You read this far, might as well sign up.</p>
+          <input type="text" placeholder="First name">
+          <input type="email" placeholder="john.doe@osmo.supply"><br>
+          <button>Sign up</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        ©2025 BINI Groups..
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const faqs = {
+      general: [
+        { q: "What is Osmo, and how does it work?", a: "Osmo is a toolbox to help developers build better websites. It includes components, templates, and strategies." },
+        { q: "Who is Osmo for?", a: "For developers, designers, and digital creatives." },
+        { q: "What types of content are included in the vault?", a: "Code snippets, UI kits, animations, layouts, and tutorials." }
+      ],
+      support: [
+        { q: "How do I contact support?", a: "You can reach support via our contact form or by email at support@osmo.supply." },
+        { q: "What is the response time?", a: "Usually within 24–48 hours on business days." }
+      ],
+      account: [
+        { q: "How do I reset my password?", a: "Click 'Forgot password' on the login screen and follow the instructions." },
+        { q: "Can I delete my account?", a: "Yes. Go to account settings and select 'Delete Account'." }
+      ]
+    };
+
+    const faqList = document.getElementById('faqList');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    function renderFaq(category) {
+      faqList.innerHTML = '';
+      faqs[category].forEach(item => {
+        const faq = document.createElement('div');
+        faq.className = 'faq-item';
+        faq.innerHTML = `
+          <div class="faq-question">
+            <span>${item.q}</span>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-answer">${item.a}</div>
+        `;
+        faq.querySelector('.faq-question').addEventListener('click', () => {
+          faq.classList.toggle('open');
+        });
+        faqList.appendChild(faq);
+      });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFaq(btn.dataset.tab);
+      });
+    });
+
+    renderFaq('general');
+  </script>
+</body>
+</html>
